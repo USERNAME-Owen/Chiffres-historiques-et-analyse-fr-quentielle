@@ -9,15 +9,15 @@ def charSubs(plain_char: str, key: str) -> str:
     ascii_table: dict[str:int] = io.table.getTable()
     ascii_values: tuple[str] = tuple(ascii_table.keys())
 
-    cipher_index: int = (ascii_table[plain_char] - 32 + ascii_table[key] - 32) % len(ascii_table)
+    if plain_char.lower() in ascii_values:
+        cipher_index: int = (ascii_table[plain_char.lower()] + ascii_table[key]) % len(ascii_table)
+    else:
+        return plain_char
 
     return ascii_values[cipher_index]
 
 
-def plainSubs(plain: str, key: str, encryption: str) -> str:
-    elif len(key) != 1 and encryption == 'caesar':
-        raise ValueError(f"'{key}' need to have a lenght of 1")
-
+def plainSubs(plain: str, key: str) -> str:
     cipher: str = str()
 
     for i in range(len(plain)):
