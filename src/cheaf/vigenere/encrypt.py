@@ -5,5 +5,5 @@ from cheaf import caesar
 
 
 def plainSubs(plain: str, key: str) -> str:
-    return caesar.encrypt.plainSubs(plain, key, "vigenere")
+    return caesar.encrypt.plainSubs(plain, key)
 
