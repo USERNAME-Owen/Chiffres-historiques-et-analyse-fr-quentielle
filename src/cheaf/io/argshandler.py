@@ -27,8 +27,6 @@ def setParser():
                                required=True)
     keygen_parser.add_argument('-l', '--lenght',
                                action='store')
-    keygen_parser.add_argument('-e', '--height',
-                               action='store')
 
     return parser
 
