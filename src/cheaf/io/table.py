@@ -5,7 +5,7 @@ import json
 
 
 
-def getRoot() -> str:
+def getRootPath() -> str:
     dir: str = os.path.realpath(__file__)
 
     while os.path.basename(dir) != "cheaf":
@@ -14,12 +14,18 @@ def getRoot() -> str:
     return dir
 
 
-def getPath() -> str:
+def getDataPath() -> str:
     return os.path.join(
-            getRoot(),
+            getRootPath(),
             "data",
-            "ascii_table.json",
-    )
+        )
+
+
+def getAlphabetPath() -> str:
+    return os.path.join(
+            getDataPath(),
+            "alphabet.json",
+        )
 
 
 def read(path: str) -> any:
@@ -27,6 +33,6 @@ def read(path: str) -> any:
         return json.load(file)
 
 
-def getTable() -> dict[str:int]:
-    return read(getPath())
+def getAlphabetTable() -> list[str]:
+    return read(getAlphabetPath())
 
