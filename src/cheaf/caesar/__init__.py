@@ -2,4 +2,5 @@
 
 from . import keys
 from . import encrypt
-
+from . import decrypt
+from . import crack
