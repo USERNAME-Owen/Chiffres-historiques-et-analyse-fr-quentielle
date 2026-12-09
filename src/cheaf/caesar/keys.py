@@ -7,8 +7,7 @@ from cheaf import io
 
 
 def genKey() -> str:
-    ascii_table: dict[str:int] = io.table.getTable()
-    ascii_values: tuple[str] = tuple(ascii_table.keys())
+    alphabet: list[str] = io.table.getAlphabetTable()
 
-    return random.choice(ascii_values)
+    return random.choice(alphabet)
 
