@@ -15,10 +15,23 @@ def setParser():
     encrypt_parser.add_argument('-k', '--key',
                               action='store',
                               required=True)
-    encrypt_parser.add_argument('-t', '--text',
+    encrypt_parser.add_argument('-t', '--plain-text',
                               action='store',
                               required=True)
     encrypt_parser.add_argument('-f', '--file',
+                              action='store_true')
+
+    decrypt_parser = sub_parser.add_parser('decrypt')
+    decrypt_parser.add_argument('-c', '--cipher',
+                                choices=['caesar', 'vigenere', 'hill'],
+                                required=True)
+    decrypt_parser.add_argument('-k', '--key',
+                                action="store",
+                                required=True)
+    decrypt_parser.add_argument('-t', '--plain-text',
+                                action='store',
+                                required=True)
+    decrypt_parser.add_argument('-f', '--file',
                               action='store_true')
 
     keygen_parser = sub_parser.add_parser('keygen')
